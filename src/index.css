@@ -1,0 +1,56 @@
+@import "tailwindcss";
+@import "maplibre-gl/dist/maplibre-gl.css";
+
+@theme {
+  --color-bg:       #090b11;
+  --color-surface:  #0f1219;
+  --color-surface2: #141820;
+  --color-border:   #1e2130;
+  --color-border2:  #252840;
+  --color-text:     #e2e6f0;
+  --color-muted:    #9099b4;
+  --color-faint:    #5a6278;
+  --color-accent:   #4f8ef7;
+  --color-accent2:  #2962c9;
+  --color-green:    #3dcf8c;
+  --color-amber:    #f7b84f;
+  --color-red:      #f76f6f;
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body, #root {
+  height: 100%;
+  overflow: hidden;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Scrollbars */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--color-border2); border-radius: 2px; }
+
+/* Map overrides */
+.maplibregl-map { background: #07090f; }
+.maplibregl-ctrl-attrib { display: none !important; }
+.maplibregl-ctrl-group {
+  background: var(--color-surface2) !important;
+  border: 1px solid var(--color-border2) !important;
+  border-radius: 8px !important;
+  overflow: hidden;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.5) !important;
+}
+.maplibregl-ctrl-group button {
+  background: transparent !important;
+  color: var(--color-muted) !important;
+  width: 30px !important;
+  height: 30px !important;
+}
+.maplibregl-ctrl-group button:hover { background: var(--color-border) !important; }
+.maplibregl-ctrl-group button + button { border-top: 1px solid var(--color-border) !important; }
+.maplibregl-ctrl-icon { filter: invert(1) !important; }
